@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
-                const offset = 80; // Navbar height
+                const offset = navbar.offsetHeight; // Varies with screen size
                 const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
                 
                 window.scrollTo({

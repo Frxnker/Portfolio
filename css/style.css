@@ -10,8 +10,13 @@
     --secondary: #8b5cf6; /* Purple accent */
     --glass: rgba(255, 255, 255, 0.03);
     --glass-border: rgba(255, 255, 255, 0.08);
-    --container-width: 1200px;
+    --container-width: 75rem;
+    --gutter: clamp(1.25rem, 5vw, 2rem);
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Navbar vertical padding (reduced on small/short screens) */
+    --nav-pad: 1.5rem;
+    --nav-pad-scrolled: 1rem;
     
     /* Hero Colors */
     --hero-overlay: rgba(10, 10, 12, 0.8);
@@ -80,15 +85,16 @@ ul {
 .container {
     max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 var(--gutter);
 }
 
+/* Scales with the smaller side of the screen, so short landscape screens don't get huge gaps */
 .section-padding {
-    padding: 8rem 0;
+    padding: clamp(4rem, min(12vh, 12vw), 8rem) 0;
 }
 
 .section-header {
-    margin-bottom: 4rem;
+    margin-bottom: clamp(2.5rem, min(6vw, 8vh), 4rem);
     text-align: center;
 }
 
@@ -103,7 +109,7 @@ ul {
 }
 
 .section-title {
-    font-size: 3rem;
+    font-size: clamp(2rem, 1.25rem + 3vw, 3rem);
     background: linear-gradient(to right, var(--text-main), var(--text-muted));
     -webkit-background-clip: text;
     background-clip: text;
@@ -114,6 +120,8 @@ ul {
 .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     padding: 0.8rem 2rem;
     border-radius: 50px;
     font-weight: 600;
@@ -152,7 +160,7 @@ ul {
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 1.5rem 0;
+    padding: var(--nav-pad) 0;
     background: transparent;
     border-bottom: 1px solid transparent;
     transition: all 0.2s ease;
@@ -162,7 +170,7 @@ ul {
     background: var(--navbar-bg);
     backdrop-filter: blur(15px);
     border-bottom: 1px solid var(--glass-border);
-    padding: 1rem 0;
+    padding: var(--nav-pad-scrolled) 0;
 }
 
 #navbar .container {
@@ -182,13 +190,14 @@ ul {
 
 .nav-links {
     display: flex;
-    gap: 2.5rem;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
 }
 
 .nav-links a {
     font-size: 0.9rem;
     font-weight: 500;
     color: var(--text-muted);
+    white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -253,13 +262,24 @@ ul {
     background: var(--overlay-bg);
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 2rem;
+    gap: clamp(0.75rem, 3.5vh, 2rem);
     z-index: 1000;
     transform: translateY(-100%);
     transition: var(--transition);
-    padding: 2rem;
+    padding: 4.5rem 2rem 1.5rem;
+    /* Scrollable if the links don't fit (e.g. phone in landscape) */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Centre the links vertically without cutting off the top when they overflow */
+.nav-overlay a:first-of-type {
+    margin-top: auto;
+}
+
+.nav-overlay a:last-of-type {
+    margin-bottom: auto;
 }
 
 .nav-overlay.active {
@@ -288,18 +308,27 @@ ul {
 }
 
 .nav-overlay a {
-    font-size: 1.5rem;
+    font-size: clamp(1.2rem, 5vh, 1.5rem);
+    line-height: 1.3;
     font-weight: 600;
     font-family: 'Outfit', sans-serif;
 }
 
 /* Hero Section */
+/* min-height instead of height: on short screens the hero grows instead of clipping its content.
+   svh = visible height on mobile, excluding the browser's address bar */
 .hero {
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     position: relative;
     overflow: hidden;
+    padding: calc(2 * var(--nav-pad) + 2.8rem + clamp(1rem, 3vh, 2rem)) 0 6.5rem;
+}
+
+.hero > .container {
+    width: 100%;
 }
 
 .hero-bg {
@@ -344,13 +373,14 @@ ul {
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--primary);
-    margin-bottom: 1.5rem;
+    margin-bottom: clamp(0.75rem, 3vh, 1.5rem);
 }
 
+/* Grows with the width, but is capped by the height on landscape screens */
 .hero h1 {
-    font-size: clamp(3rem, 8vw, 5rem);
+    font-size: clamp(2.25rem, min(1rem + 6.5vw, 11vh), 5rem);
     line-height: 1.1;
-    margin-bottom: 1.5rem;
+    margin-bottom: clamp(0.75rem, 3vh, 1.5rem);
 }
 
 .hero h1 span {
@@ -359,10 +389,10 @@ ul {
 }
 
 .role-text {
-    font-size: 1.5rem;
+    font-size: clamp(1.1rem, 0.9rem + 1vw, 1.5rem);
     color: var(--text-muted);
-    margin-bottom: 1rem;
-    min-height: 2.25rem;
+    margin-bottom: clamp(0.5rem, 2vh, 1rem);
+    min-height: 1.6em;
 }
 
 #typewriter {
@@ -379,15 +409,16 @@ ul {
 }
 
 .hero .description {
-    font-size: 1.125rem;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
     color: var(--text-muted);
-    margin-bottom: 2.5rem;
+    margin-bottom: clamp(1.25rem, 5vh, 2.5rem);
     max-width: 600px;
 }
 
 .hero-actions {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
 }
 
 .scroll-indicator {
@@ -436,22 +467,66 @@ ul {
 }
 
 .about-info p {
-    font-size: 1.25rem;
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
     color: var(--text-muted);
-    margin-bottom: 3rem;
+    margin-bottom: clamp(2rem, 5vh, 3rem);
     max-width: 900px;
 }
 
-.info-cards {
+/* Three-item grids (info, skills, projects): 1 column on phones, 2 on tablets
+   (an odd last card spans the whole row so it isn't left alone), 3 on desktop.
+   Skills waits until 1200px because its card titles need more room */
+.info-cards,
+.skills-grid,
+.projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+    .info-cards,
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .info-cards > :last-child:nth-child(odd),
+    .skills-grid > :last-child:nth-child(odd),
+    .projects-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .info-cards,
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .info-cards > :last-child:nth-child(odd),
+    .projects-grid > :last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+}
+
+@media (min-width: 1200px) {
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .skills-grid > :last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+}
+
+.info-cards {
     gap: 1.5rem;
 }
 
 .info-card {
     background: var(--bg-secondary);
     border: 1px solid var(--glass-border);
-    padding: 2rem;
+    padding: clamp(1.5rem, 4vw, 2rem);
     border-radius: 20px;
     transition: var(--transition);
 }
@@ -517,15 +592,13 @@ ul {
 
 /* Skills Section */
 .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    gap: clamp(1.5rem, 3vw, 2rem);
 }
 
 .skill-category {
     background: var(--bg-secondary);
     border: 1px solid var(--glass-border);
-    padding: 2.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
     border-radius: 24px;
     position: relative;
     overflow: hidden;
@@ -559,15 +632,16 @@ ul {
     font-size: 1.5rem;
 }
 
+/* As many columns as fit the card width, so long items don't wrap on narrow cards */
 .skill-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
     gap: 1rem;
 }
 
 .skill-list li {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.5rem;
     font-size: 0.95rem;
     color: var(--text-muted);
@@ -575,17 +649,17 @@ ul {
 
 .skill-list li::before {
     content: '';
+    flex-shrink: 0;
     width: 6px;
     height: 6px;
+    margin-top: 0.6em;
     background: var(--primary);
     border-radius: 50%;
 }
 
 /* Projects Section */
 .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
+    gap: clamp(1.5rem, 3vw, 2rem);
 }
 
 .project-card {
@@ -602,7 +676,7 @@ ul {
 }
 
 .project-img {
-    height: 250px;
+    aspect-ratio: 3 / 2;
     position: relative;
     overflow: hidden;
 }
@@ -648,8 +722,44 @@ ul {
     align-items: center;
 }
 
+/* Touch screens have no hover: keep the project link visible in the image corner */
+@media (hover: none) {
+    .project-overlay {
+        opacity: 1;
+        background: none;
+        backdrop-filter: none;
+        justify-content: flex-end;
+        align-items: flex-end;
+        padding: 1rem;
+    }
+
+    .project-links a {
+        width: 44px;
+        height: 44px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* Tablet: the full-width project card is laid out horizontally so its image isn't oversized */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+    .projects-grid > .project-card:last-child:nth-child(odd) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .projects-grid > .project-card:last-child:nth-child(odd) .project-img {
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 14rem;
+    }
+
+    .projects-grid > .project-card:last-child:nth-child(odd) .project-content {
+        align-self: center;
+    }
+}
+
 .project-content {
-    padding: 2rem;
+    padding: clamp(1.5rem, 4vw, 2rem);
 }
 
 .project-content h3 {
@@ -726,7 +836,7 @@ ul {
 .timeline-content {
     background: var(--bg-secondary);
     border: 1px solid var(--glass-border);
-    padding: 2rem;
+    padding: clamp(1.5rem, 4vw, 2rem);
     border-radius: 20px;
 }
 
@@ -751,7 +861,7 @@ ul {
 .contact-wrapper {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
-    gap: 4rem;
+    gap: clamp(2.5rem, 5vw, 4rem);
     align-items: start;
 }
 
@@ -807,7 +917,7 @@ ul {
 
 .contact-form {
     background: var(--bg-secondary);
-    padding: 3rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
     border-radius: 24px;
     border: 1px solid var(--glass-border);
 }
@@ -837,7 +947,7 @@ ul {
 
 /* Footer */
 footer {
-    padding: 4rem 0;
+    padding: clamp(2.5rem, 6vh, 4rem) 0;
     border-top: 1px solid var(--glass-border);
     text-align: center;
     color: var(--text-muted);
@@ -857,92 +967,82 @@ footer {
     transform: translateY(0);
 }
 
-/* Responsive */
+/* Responsive — width */
 @media (max-width: 992px) {
+    /* The 7 links don't fit on one row below this width */
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
     .contact-wrapper {
         grid-template-columns: 1fr;
     }
-    
-    .section-title {
-        font-size: 2.5rem;
-    }
-    
-    .hero h1 {
-        font-size: clamp(2.5rem, 6vw, 4rem);
-    }
-    
-    .about-info p {
-        font-size: 1.1rem;
+}
+
+@media (min-width: 993px) {
+    .nav-overlay {
+        display: none;
     }
 }
 
 @media (max-width: 768px) {
-    .nav-links {
-        display: none;
-    }
-    
-    .mobile-menu-btn {
-        display: block;
-    }
-    
-    .hero-actions {
-        flex-direction: column;
-    }
-    
-    .section-padding {
-        padding: 4rem 0;
-    }
-    
-    .skills-grid,
-    .projects-grid,
-    .info-cards {
-        grid-template-columns: 1fr;
-    }
-    
-    .skill-list {
-        grid-template-columns: 1fr;
-    }
-    
-    .contact-form {
-        padding: 2rem;
-    }
-    
     .timeline {
         padding-left: 1.5rem;
     }
-    
+
     .timeline-dot {
         left: -1.85rem;
-    }
-    
-    .timeline-content {
-        padding: 1.5rem;
-    }
-    
-    .container {
-        padding: 0 1.5rem;
     }
 }
 
 @media (max-width: 480px) {
-    .hero h1 {
-        font-size: 2.5rem;
+    :root {
+        --nav-pad: 1rem;
+        --nav-pad-scrolled: 0.75rem;
     }
-    
-    .role-text {
-        font-size: 1.2rem;
+
+    /* Buttons share the row, or take one row each if they don't fit */
+    .hero-actions .btn {
+        flex: 1 1 auto;
     }
-    
-    .section-title {
-        font-size: 2rem;
+}
+
+/* Responsive — height (landscape phones, short laptop windows) */
+@media (max-height: 700px) {
+    .scroll-indicator {
+        display: none;
     }
-    
-    .project-content {
-        padding: 1.5rem;
+
+    .hero {
+        padding-bottom: 3rem;
     }
-    
-    .skill-category {
-        padding: 1.5rem;
+}
+
+@media (max-height: 500px) {
+    :root {
+        --nav-pad: 0.75rem;
+        --nav-pad-scrolled: 0.5rem;
+    }
+
+    .hero {
+        padding-bottom: 2rem;
+    }
+}
+
+/* Very large screens (1440p, 4K, ultrawide): scale everything up a bit */
+@media (min-width: 2200px) and (min-height: 1200px) {
+    html {
+        font-size: 112.5%;
+    }
+}
+
+@media (min-width: 3000px) and (min-height: 1600px) {
+    html {
+        font-size: 125%;
     }
 }
 
@@ -1043,8 +1143,8 @@ footer {
 /* Links Section */
 .links-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: clamp(1.5rem, 3vw, 2rem);
     max-width: 1000px;
     margin: 0 auto;
 }
@@ -1052,11 +1152,11 @@ footer {
 .link-card {
     background: var(--bg-secondary);
     border: 1px solid var(--glass-border);
-    padding: 2rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
     border-radius: 24px;
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: clamp(1rem, 3vw, 1.5rem);
     transition: var(--transition);
     position: relative;
     text-decoration: none;
@@ -1070,6 +1170,7 @@ footer {
 }
 
 .link-icon {
+    flex-shrink: 0;
     width: 60px;
     height: 60px;
     background: var(--glass);
