@@ -7,72 +7,137 @@
     <title>Francisco López Lobanova | Especialista en IT</title>
     <meta name="description"
         content="Portfolio profesional de Francisco López Lobanova, especialista en IT, sistemas y desarrollo de aplicaciones web.">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
 
-    <!-- Fonts -->
+    <!-- TODO: confirmar que esta es la URL pública del portfolio (deducida del repositorio Frxnker/Portfolio).
+         Se usa aquí y en og:url. -->
+    <link rel="canonical" href="https://frxnker.github.io/Portfolio/">
+
+    <!-- Open Graph (vista previa al compartir el enlace) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Francisco López Lobanova">
+    <meta property="og:title" content="Francisco López Lobanova | Especialista en IT">
+    <meta property="og:description"
+        content="Portfolio profesional de Francisco López Lobanova, especialista en IT, sistemas y desarrollo de aplicaciones web.">
+    <meta property="og:url" content="https://frxnker.github.io/Portfolio/">
+    <meta name="twitter:card" content="summary">
+    <!-- TODO: crear una imagen de 1200×630 px (p. ej. assets/og-image.png), descomentar estas líneas
+         y cambiar twitter:card a "summary_large_image". La URL de la imagen tiene que ser absoluta.
+    <meta property="og:image" content="https://frxnker.github.io/Portfolio/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Francisco López Lobanova, especialista en IT">
+    -->
+
+    <!-- Antes del primer pintado: aplica el tema (elección guardada o, si no hay, la del sistema)
+         y marca que hay JS, para que las animaciones de aparición no oculten nada si el JS falla -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) { }
+            if (!theme) {
+                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            if (theme === 'light') root.setAttribute('data-theme', 'light');
+        })();
+    </script>
+
+    <!-- Fonts (solo los pesos que se usan) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap"
         rel="stylesheet">
-
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="container">
-            <a href="#" class="logo">FLL<span>.</span></a>
-            <ul class="nav-links">
+    <!-- Icon sprite: Lucide v1.88.0 (ISC, https://lucide.dev). GitHub y LinkedIn vienen de una versión
+         anterior de Lucide, que ya no incluye logos de marcas. Uso: <svg class="icon"><use href="#i-..."></use></svg> -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+        <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+        <symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+        <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    </svg>
+
+    <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
+    <header>
+        <!-- Navigation -->
+        <nav id="navbar" aria-label="Principal">
+            <div class="container">
+                <a href="#home" class="logo" aria-label="Francisco López Lobanova, ir al inicio">FLL<span>.</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#about">Sobre mí</a></li>
+                    <li><a href="#skills">Habilidades</a></li>
+                    <li><a href="#projects">Proyectos</a></li>
+                    <li><a href="#experience">Experiencia</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+                        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+                        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+                    </button>
+                    <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menú"
+                        aria-expanded="false" aria-controls="nav-overlay">
+                        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+                        <svg class="icon icon-close" aria-hidden="true"><use href="#i-x"></use></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay (se abre y se cierra con el botón de la barra) -->
+        <nav class="nav-overlay" id="nav-overlay" aria-label="Menú móvil">
+            <ul>
                 <li><a href="#home">Inicio</a></li>
                 <li><a href="#about">Sobre mí</a></li>
                 <li><a href="#skills">Habilidades</a></li>
                 <li><a href="#projects">Proyectos</a></li>
                 <li><a href="#experience">Experiencia</a></li>
-                <li><a href="#links">Enlaces</a></li>
                 <li><a href="#contact">Contacto</a></li>
             </ul>
-            <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
-                    <i data-lucide="moon"></i>
-                </button>
-                <button class="mobile-menu-btn" id="mobile-menu-btn">
-                    <i data-lucide="menu"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="nav-overlay" id="nav-overlay">
-        <button class="nav-overlay-close" id="nav-overlay-close" aria-label="Cerrar menú">
-            <i data-lucide="x"></i>
-        </button>
-        <a href="#home">Inicio</a>
-        <a href="#about">Sobre mí</a>
-        <a href="#skills">Habilidades</a>
-        <a href="#projects">Proyectos</a>
-        <a href="#experience">Experiencia</a>
-        <a href="#links">Enlaces</a>
-        <a href="#contact">Contacto</a>
-    </div>
-
-    <main>
+    <main id="main-content" tabindex="-1">
         <!-- Hero Section -->
         <section id="home" class="hero">
-            <div class="hero-bg" id="hero-bg"></div>
+            <div class="hero-bg"></div>
             <div class="container">
                 <div class="hero-content">
                     <span class="badge" data-reveal>Especialista en IT</span>
                     <h1 data-reveal>Francisco López <span>Lobanova</span></h1>
-                    <p class="role-text" data-reveal>Soy <span id="typewriter"></span></p>
+                    <p class="role-text" data-reveal>
+                        Soy
+                        <span class="sr-only">especialista en IT, desarrollador web, administrador de sistemas y apasionado del hardware</span>
+                        <span id="typewriter" aria-hidden="true">Especialista en IT</span>
+                    </p>
                     <p class="description" data-reveal>
                         Versatilidad en sistemas y despliegue de soluciones eficientes en entornos de desarrollo y
                         producción.
@@ -83,60 +148,65 @@
                     </div>
                 </div>
             </div>
-            <div class="scroll-indicator">
+            <div class="scroll-indicator" aria-hidden="true">
                 <div class="mouse"></div>
                 <span>Desliza</span>
             </div>
         </section>
 
         <!-- About Section -->
-        <section id="about" class="about section-padding">
+        <section id="about" class="section-padding">
             <div class="container">
                 <div class="section-header" data-reveal>
                     <span class="section-subtitle">Conóceme</span>
                     <h2 class="section-title">Sobre Mí</h2>
                 </div>
-                <div class="about-grid">
-                    <div class="about-info" data-reveal>
-                        <p>
-                            Me defino por mi versatilidad en sistemas y mi habilidad para desplegar soluciones
-                            eficientes en entornos de desarrollo. Actualmente cursando el Grado Superior de Desarrollo
-                            de Aplicaciones Web, combino mi formación académica con experiencia práctica en hardware y
-                            redes.
-                        </p>
-                        <div class="info-cards">
-                            <div class="info-card">
-                                <i data-lucide="map-pin"></i>
-                                <h3>Ubicación</h3>
-                                <p>Almería, España</p>
-                            </div>
-                            <div class="info-card">
-                                <i data-lucide="car"></i>
-                                <h3>Movilidad</h3>
-                                <p>Vehículo propio</p>
-                            </div>
-                            <div class="info-card">
-                                <i data-lucide="languages"></i>
-                                <h3>Idiomas</h3>
-                                <div class="lang-item">
-                                    <span>Castellano</span>
-                                    <div class="progress-bar">
+                <div class="about-info" data-reveal>
+                    <p class="about-lead">
+                        Me defino por mi versatilidad en sistemas y mi habilidad para desplegar soluciones
+                        eficientes en entornos de desarrollo. Actualmente cursando el Grado Superior de Desarrollo
+                        de Aplicaciones Web, combino mi formación académica con experiencia práctica en hardware y
+                        redes.
+                    </p>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
+                            <h3>Ubicación</h3>
+                            <p>Almería, España</p>
+                        </div>
+                        <div class="info-card">
+                            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-car"></use></svg></span>
+                            <h3>Movilidad</h3>
+                            <p>Vehículo propio</p>
+                        </div>
+                        <div class="info-card">
+                            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-languages"></use></svg></span>
+                            <h3>Idiomas</h3>
+                            <!-- TODO: indicar el nivel de cada idioma (p. ej. Nativo, C1, B2) en lugar de un porcentaje,
+                                 que a quien lee el portfolio le dice poco. Se puede poner junto al nombre del idioma. -->
+                            <ul class="lang-list">
+                                <li class="lang-item">
+                                    <span id="lang-es">Castellano</span>
+                                    <div class="progress-bar" role="meter" aria-labelledby="lang-es"
+                                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
                                         <div class="progress" style="width: 100%"></div>
                                     </div>
-                                </div>
-                                <div class="lang-item">
-                                    <span>Ruso</span>
-                                    <div class="progress-bar">
+                                </li>
+                                <li class="lang-item">
+                                    <span id="lang-ru">Ruso</span>
+                                    <div class="progress-bar" role="meter" aria-labelledby="lang-ru"
+                                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
                                         <div class="progress" style="width: 85%"></div>
                                     </div>
-                                </div>
-                                <div class="lang-item">
-                                    <span>Inglés</span>
-                                    <div class="progress-bar">
+                                </li>
+                                <li class="lang-item">
+                                    <span id="lang-en">Inglés</span>
+                                    <div class="progress-bar" role="meter" aria-labelledby="lang-en"
+                                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
                                         <div class="progress" style="width: 60%"></div>
                                     </div>
-                                </div>
-                            </div>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -144,7 +214,7 @@
         </section>
 
         <!-- Skills Section -->
-        <section id="skills" class="skills section-padding">
+        <section id="skills" class="section-padding">
             <div class="container">
                 <div class="section-header" data-reveal>
                     <span class="section-subtitle">Lo que hago</span>
@@ -154,7 +224,7 @@
                     <!-- Programming -->
                     <div class="skill-category" data-reveal>
                         <div class="category-header">
-                            <i data-lucide="code"></i>
+                            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
                             <h3>Programación & Web</h3>
                         </div>
                         <ul class="skill-list">
@@ -169,7 +239,7 @@
                     <!-- Systems & DevOps -->
                     <div class="skill-category" data-reveal>
                         <div class="category-header">
-                            <i data-lucide="terminal"></i>
+                            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
                             <h3>Sistemas & DevOps</h3>
                         </div>
                         <ul class="skill-list">
@@ -183,7 +253,7 @@
                     <!-- Hardware & Networks -->
                     <div class="skill-category" data-reveal>
                         <div class="category-header">
-                            <i data-lucide="cpu"></i>
+                            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span>
                             <h3>Hardware & Redes</h3>
                         </div>
                         <ul class="skill-list">
@@ -199,7 +269,7 @@
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="projects section-padding">
+        <section id="projects" class="section-padding">
             <div class="container">
                 <div class="section-header" data-reveal>
                     <span class="section-subtitle">Portafolio</span>
@@ -207,176 +277,162 @@
                 </div>
                 <div class="projects-grid">
                     <!-- Project 1 -->
-                    <div class="project-card" data-reveal>
+                    <article class="project-card" data-reveal>
                         <div class="project-img">
-                            <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&q=80&w=800"
-                                alt="SiliconHUB">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://frxnker.github.io/SiliconHUB/" title="Ver Proyecto"
-                                        target="_blank" rel="noopener noreferrer"><i
-                                            data-lucide="external-link"></i></a>
-                                </div>
-                            </div>
+                            <!-- TODO: sustituir la foto genérica de Unsplash por una captura real:
+                                 src="assets/projects/siliconhub.webp" (1200×800 px, proporción 3:2)
+                                 y alt="Captura de SiliconHUB: comparador de componentes de PC".
+                                 Mientras sea una foto genérica, alt vacío: no aporta información. -->
+                            <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&q=80&w=800&h=533"
+                                alt="" width="800" height="533" loading="lazy" decoding="async">
                         </div>
                         <div class="project-content">
                             <h3>SiliconHUB</h3>
                             <p>Plataforma interactiva para explorar y comparar hardware de PC (GPUs, CPUs y más), con especificaciones detalladas, métricas de rendimiento y visor 3D.</p>
-                            <div class="project-tags">
-                                <span>HTML/CSS</span>
-                                <span>JS</span>
-                                <span>Hardware</span>
+                            <ul class="project-tags" aria-label="Tecnologías">
+                                <li>HTML/CSS</li>
+                                <li>JS</li>
+                                <li>Hardware</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://frxnker.github.io/SiliconHUB/" class="project-link project-link-primary"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                                    Demo<span class="sr-only"> de SiliconHUB (se abre en una pestaña nueva)</span>
+                                </a>
+                                <a href="https://github.com/Frxnker/SiliconHUB" class="project-link"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                                    Código<span class="sr-only"> de SiliconHUB en GitHub (se abre en una pestaña nueva)</span>
+                                </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
                     <!-- Project 2 -->
-                    <div class="project-card" data-reveal>
+                    <article class="project-card" data-reveal>
                         <div class="project-img">
-                            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&q=80&w=800"
-                                alt="Weather App">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://frxnker.github.io/api-integracion-meteorologica-realtime/"
-                                        title="Ver Proyecto" target="_blank" rel="noopener noreferrer"><i
-                                            data-lucide="external-link"></i></a>
-                                </div>
-                            </div>
+                            <!-- TODO: sustituir la foto genérica de Unsplash por una captura real:
+                                 src="assets/projects/pronostico-meteorologico.webp" (1200×800 px, proporción 3:2)
+                                 y alt="Captura de la app de pronóstico meteorológico". -->
+                            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&q=80&w=800&h=533"
+                                alt="" width="800" height="533" loading="lazy" decoding="async">
                         </div>
                         <div class="project-content">
                             <h3>Pronóstico Meteorológico</h3>
                             <p>Aplicación web que muestra el tiempo en tiempo real utilizando APIs externas.</p>
-                            <div class="project-tags">
-                                <span>JavaScript</span>
-                                <span>API</span>
-                                <span>Web App</span>
+                            <ul class="project-tags" aria-label="Tecnologías">
+                                <li>JavaScript</li>
+                                <li>API</li>
+                                <li>Web App</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://frxnker.github.io/api-integracion-meteorologica-realtime/"
+                                    class="project-link project-link-primary" target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                                    Demo<span class="sr-only"> del pronóstico meteorológico (se abre en una pestaña nueva)</span>
+                                </a>
+                                <!-- TODO: verificar la URL del repositorio (deducida de la URL de GitHub Pages) -->
+                                <a href="https://github.com/Frxnker/api-integracion-meteorologica-realtime"
+                                    class="project-link" target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                                    Código<span class="sr-only"> del pronóstico meteorológico en GitHub (se abre en una pestaña nueva)</span>
+                                </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
                     <!-- Project 3 -->
-                    <div class="project-card" data-reveal>
+                    <article class="project-card" data-reveal>
                         <div class="project-img">
-                            <img src="https://images.unsplash.com/photo-1526397751294-331021109fbd?auto=format&fit=crop&q=80&w=800"
-                                alt="Bonsái Habit Tracker">
-                            <div class="project-overlay">
-                                <div class="project-links">
-                                    <a href="https://github.com/Frxnker/Racha" title="Ver Proyecto"
-                                        target="_blank" rel="noopener noreferrer"><i
-                                            data-lucide="external-link"></i></a>
-                                </div>
-                            </div>
+                            <!-- TODO: sustituir la foto genérica de Unsplash por una captura real:
+                                 src="assets/projects/bonsai.webp" (1200×800 px, proporción 3:2)
+                                 y alt="Captura de Bonsái: tracker de hábitos". -->
+                            <img src="https://images.unsplash.com/photo-1526397751294-331021109fbd?auto=format&fit=crop&q=80&w=800&h=533"
+                                alt="" width="800" height="533" loading="lazy" decoding="async">
                         </div>
                         <div class="project-content">
                             <h3>Bonsái</h3>
                             <p>Tracker de hábitos instalable como app (PWA) que funciona sin conexión y guarda los datos en el móvil.</p>
-                            <div class="project-tags">
-                                <span>JavaScript</span>
-                                <span>PWA</span>
-                                <span>Offline</span>
+                            <ul class="project-tags" aria-label="Tecnologías">
+                                <li>JavaScript</li>
+                                <li>PWA</li>
+                                <li>Offline</li>
+                            </ul>
+                            <div class="project-links">
+                                <!-- TODO: si Bonsái tiene demo publicada, añadir aquí un enlace "Demo"
+                                     igual que en los otros proyectos (con la clase project-link-primary) -->
+                                <a href="https://github.com/Frxnker/Racha" class="project-link"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                                    Código<span class="sr-only"> de Bonsái en GitHub (se abre en una pestaña nueva)</span>
+                                </a>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- Experience & Education Section -->
-        <section id="experience" class="experience section-padding">
+        <section id="experience" class="section-padding">
             <div class="container">
                 <div class="section-header" data-reveal>
                     <span class="section-subtitle">Trayectoria</span>
                     <h2 class="section-title">Experiencia & Educación</h2>
                 </div>
-                <div class="timeline">
+                <ol class="timeline">
                     <!-- Item 1 -->
-                    <div class="timeline-item" data-reveal>
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">2026</div>
+                    <li class="timeline-item" data-reveal>
+                        <p class="timeline-date"><time datetime="2026">2026</time></p>
                         <div class="timeline-content">
                             <h3>Repartidor</h3>
                             <p class="timeline-org">Amazon</p>
                             <p>Reparto de paquetes en rutas diarias, con organización del tiempo y atención al
                                 cliente.</p>
                         </div>
-                    </div>
+                    </li>
                     <!-- Item 2 -->
-                    <div class="timeline-item" data-reveal>
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">2024 - Presente</div>
+                    <li class="timeline-item" data-reveal>
+                        <p class="timeline-date"><time datetime="2024">2024</time> – Presente</p>
                         <div class="timeline-content">
                             <h3>Grado Superior DAW</h3>
                             <p class="timeline-org">IES Celia Viñas</p>
                             <p>Desarrollo de Aplicaciones Web. Enfocado en tecnologías modernas y buenas prácticas.</p>
                         </div>
-                    </div>
+                    </li>
                     <!-- Item 3 -->
-                    <div class="timeline-item" data-reveal>
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">2024 - 2025</div>
+                    <li class="timeline-item" data-reveal>
+                        <p class="timeline-date"><time datetime="2024">2024</time> – <time datetime="2025">2025</time></p>
                         <div class="timeline-content">
                             <h3>Camarero / Ayudante</h3>
                             <p class="timeline-org">Foster's Hollywood / Champions Burguer</p>
                             <p>Desarrollo de habilidades de trabajo en equipo y atención al cliente en entornos
                                 dinámicos.</p>
                         </div>
-                    </div>
+                    </li>
                     <!-- Item 4 -->
-                    <div class="timeline-item" data-reveal>
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">2023 - 2024</div>
+                    <li class="timeline-item" data-reveal>
+                        <p class="timeline-date"><time datetime="2023">2023</time> – <time datetime="2024">2024</time></p>
                         <div class="timeline-content">
                             <h3>Colaborador</h3>
                             <p class="timeline-org">Media Maratón Almería</p>
                             <p>Apoyo logístico y organizativo en eventos deportivos locales.</p>
                         </div>
-                    </div>
+                    </li>
                     <!-- Item 5 -->
-                    <div class="timeline-item" data-reveal>
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-date">Finalizado</div>
+                    <li class="timeline-item" data-reveal>
+                        <!-- TODO: indicar el año de finalización, p. ej. <time datetime="2023">2023</time> -->
+                        <p class="timeline-date">Finalizado</p>
                         <div class="timeline-content">
                             <h3>Bachillerato Ciencias Sociales</h3>
                             <p class="timeline-org">IES Azcona</p>
                         </div>
-                    </div>
-                </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
-        <!-- Links Section -->
-        <section id="links" class="links section-padding">
-            <div class="container">
-                <div class="section-header" data-reveal>
-                    <span class="section-subtitle">Conéctate</span>
-                    <h2 class="section-title">Enlaces Personales</h2>
-                </div>
-                <div class="links-grid">
-                    <a href="https://github.com/Frxnker" target="_blank" rel="noopener noreferrer" class="link-card" data-reveal>
-                        <div class="link-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                        </div>
-                        <div class="link-info">
-                            <h3>GitHub</h3>
-                            <p>Proyectos, código fuente y colaboraciones.</p>
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right arrow"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/francisco-l%C3%B3pez-lobanova-486abb2b0/" target="_blank" rel="noopener noreferrer" class="link-card" data-reveal>
-                        <div class="link-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                        </div>
-                        <div class="link-info">
-                            <h3>LinkedIn</h3>
-                            <p>Perfil profesional y red de contactos.</p>
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right arrow"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="contact section-padding">
+        <!-- Contact Section (incluye los enlaces a GitHub y LinkedIn) -->
+        <section id="contact" class="section-padding">
             <div class="container">
                 <div class="section-header" data-reveal>
                     <span class="section-subtitle">Contacto</span>
@@ -384,46 +440,81 @@
                 </div>
                 <div class="contact-wrapper">
                     <div class="contact-info" data-reveal>
-                        <p>Estoy disponible para nuevos proyectos y oportunidades laborales. No dudes en contactarme.
-                        </p>
-                        <div class="contact-methods">
-                            <a href="mailto:fraanlpzz17@gmail.com" class="contact-method">
-                                <i data-lucide="mail"></i>
-                                <span>fraanlpzz17@gmail.com</span>
-                            </a>
-                            <a href="tel:+34610684009" class="contact-method">
-                                <i data-lucide="phone"></i>
-                                <span>+34 610 68 40 09</span>
-                            </a>
-                            <div class="contact-method">
-                                <i data-lucide="map-pin"></i>
-                                <span>Almería, España</span>
-                            </div>
-                        </div>
-                        <div class="social-links">
-                            <a href="https://github.com/Frxnker" target="_blank" rel="noopener noreferrer" class="social-link">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-                            </a>
-                            <a href="https://www.linkedin.com/in/francisco-l%C3%B3pez-lobanova-486abb2b0/" target="_blank" rel="noopener noreferrer" class="social-link">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                            </a>
-                        </div>
+                        <p class="contact-lead">Estoy disponible para nuevos proyectos y oportunidades laborales. No
+                            dudes en contactarme.</p>
+                        <ul class="contact-methods">
+                            <li>
+                                <a href="mailto:fraanlpzz17@gmail.com" class="contact-method">
+                                    <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+                                    <span class="contact-text">
+                                        <span class="contact-label">Email</span>
+                                        <span class="contact-value">fraanlpzz17@gmail.com</span>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:+34610684009" class="contact-method">
+                                    <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+                                    <span class="contact-text">
+                                        <span class="contact-label">Teléfono</span>
+                                        <span class="contact-value">+34 610 68 40 09</span>
+                                    </span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/Frxnker" class="contact-method" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></span>
+                                    <span class="contact-text">
+                                        <span class="contact-label">GitHub</span>
+                                        <span class="contact-value">github.com/Frxnker</span>
+                                    </span>
+                                    <span class="sr-only">(se abre en una pestaña nueva)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/in/francisco-l%C3%B3pez-lobanova-486abb2b0/"
+                                    class="contact-method" target="_blank" rel="noopener noreferrer">
+                                    <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></span>
+                                    <span class="contact-text">
+                                        <span class="contact-label">LinkedIn</span>
+                                        <span class="contact-value">Francisco López Lobanova</span>
+                                    </span>
+                                    <span class="sr-only">(se abre en una pestaña nueva)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <div class="contact-method">
+                                    <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
+                                    <span class="contact-text">
+                                        <span class="contact-label">Ubicación</span>
+                                        <span class="contact-value">Almería, España</span>
+                                    </span>
+                                </div>
+                            </li>
+                        </ul>
                     </div>
                     <form class="contact-form" id="contact-form" data-reveal>
-                        <div data-fs-success class="form-status success">¡Mensaje enviado con éxito! Te responderé pronto.</div>
-                        <div data-fs-error class="form-status error">Hubo un problema al enviar el mensaje. Inténtalo de nuevo.</div>
+                        <div data-fs-success class="form-status success" role="status">¡Mensaje enviado con éxito! Te responderé pronto.</div>
+                        <div data-fs-error class="form-status error" role="alert">Hubo un problema al enviar el mensaje. Inténtalo de nuevo.</div>
 
                         <div class="form-group">
-                            <input type="text" name="name" placeholder="Nombre" required data-fs-field>
-                            <span data-fs-error="name" class="field-error"></span>
+                            <label for="contact-name" class="sr-only">Nombre</label>
+                            <input type="text" id="contact-name" name="name" placeholder="Nombre" autocomplete="name"
+                                required data-fs-field aria-describedby="contact-name-error">
+                            <span data-fs-error="name" class="field-error" id="contact-name-error"></span>
                         </div>
                         <div class="form-group">
-                            <input type="email" name="email" placeholder="Email" required data-fs-field>
-                            <span data-fs-error="email" class="field-error"></span>
+                            <label for="contact-email" class="sr-only">Email</label>
+                            <input type="email" id="contact-email" name="email" placeholder="Email" autocomplete="email"
+                                required data-fs-field aria-describedby="contact-email-error">
+                            <span data-fs-error="email" class="field-error" id="contact-email-error"></span>
                         </div>
                         <div class="form-group">
-                            <textarea name="message" placeholder="Mensaje" rows="5" required data-fs-field></textarea>
-                            <span data-fs-error="message" class="field-error"></span>
+                            <label for="contact-message" class="sr-only">Mensaje</label>
+                            <textarea id="contact-message" name="message" placeholder="Mensaje" rows="5" required
+                                data-fs-field aria-describedby="contact-message-error"></textarea>
+                            <span data-fs-error="message" class="field-error" id="contact-message-error"></span>
                         </div>
                         <button type="submit" class="btn btn-primary" id="submit-btn" data-fs-submit-btn>
                             <span>Enviar Mensaje</span>
@@ -442,9 +533,6 @@
 
     <script src="js/script.js"></script>
     <script>
-        // Initialize Lucide icons
-        lucide.createIcons();
-
         // Formspree Integration
         window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
         formspree('initForm', { formElement: '#contact-form', formId: 'mwvyrydb' });

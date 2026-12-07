@@ -1,64 +1,66 @@
+/*
+ * The theme is applied by the inline script in <head> (before the first paint).
+ * Jumps to sections are plain anchor links: CSS handles the smooth scroll and the navbar offset
+ * (scroll-behavior and scroll-padding-top in style.css).
+ */
 document.addEventListener('DOMContentLoaded', () => {
-    // Theme toggle logic
+    const root = document.documentElement;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Theme toggle
+    // The choice is saved only when the user presses the button; until then the system preference applies
     const themeToggle = document.getElementById('theme-toggle');
-    const htmlElement = document.documentElement;
-    
-    // Check for saved theme or system preference
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    
-    const initialTheme = savedTheme || (systemPrefersLight ? 'light' : 'dark');
-    setTheme(initialTheme);
-    
-    function setTheme(theme) {
-        if (theme === 'light') {
-            htmlElement.setAttribute('data-theme', 'light');
-            themeToggle.innerHTML = '<i data-lucide="sun"></i>';
-        } else {
-            htmlElement.removeAttribute('data-theme');
-            themeToggle.innerHTML = '<i data-lucide="moon"></i>';
-        }
-        localStorage.setItem('theme', theme);
-        if (window.lucide) {
-            lucide.createIcons();
-        }
-    }
-    
+
+    const updateThemeLabel = () => {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        themeToggle.setAttribute('aria-label', isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+    };
+
     if (themeToggle) {
+        updateThemeLabel();
         themeToggle.addEventListener('click', () => {
-            const currentTheme = htmlElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-            setTheme(currentTheme === 'light' ? 'dark' : 'light');
+            const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            if (nextTheme === 'light') {
+                root.setAttribute('data-theme', 'light');
+            } else {
+                root.removeAttribute('data-theme');
+            }
+            try {
+                localStorage.setItem('theme', nextTheme);
+            } catch (e) {
+                // Storage blocked (private mode): the theme still changes for this visit
+            }
+            updateThemeLabel();
         });
     }
 
-    // Navbar scroll effect
+    // Navbar background on scroll
     const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
+    const updateNavbar = () => navbar.classList.toggle('scrolled', window.scrollY > 50);
+    updateNavbar(); // correct state if the page loads already scrolled
+    window.addEventListener('scroll', updateNavbar, { passive: true });
 
-    // Reveal on scroll animation
+    // Reveal on scroll
     const revealElements = document.querySelectorAll('[data-reveal]');
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
                 entry.target.classList.add('revealed');
-                // Optional: Unobserve after revealing
-                // revealObserver.unobserve(entry.target);
-            }
+                observer.unobserve(entry.target);
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
         });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    });
-
-    revealElements.forEach(el => revealObserver.observe(el));
+        revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+        revealElements.forEach(el => el.classList.add('revealed'));
+    }
 
     // Typewriter effect
+    // The first role is already in the HTML, so the effect starts by deleting it.
+    // With reduced motion it stays as static text.
     const typewriterElement = document.getElementById('typewriter');
     const roles = [
         'Especialista en IT',
@@ -66,87 +68,69 @@ document.addEventListener('DOMContentLoaded', () => {
         'Administrador de Sistemas',
         'Apasionado del Hardware'
     ];
-    
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typeSpeed = 100;
 
-    function type() {
-        const currentRole = roles[roleIndex];
-        
-        if (isDeleting) {
-            typewriterElement.textContent = currentRole.substring(0, charIndex - 1);
-            charIndex--;
-            typeSpeed = 50;
-        } else {
-            typewriterElement.textContent = currentRole.substring(0, charIndex + 1);
-            charIndex++;
-            typeSpeed = 100;
-        }
+    if (typewriterElement && !prefersReducedMotion) {
+        let roleIndex = 0;
+        let charIndex = roles[0].length;
+        let isDeleting = true;
 
-        if (!isDeleting && charIndex === currentRole.length) {
-            isDeleting = true;
-            typeSpeed = 2000; // Pause at end
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
-            typeSpeed = 500;
-        }
+        const type = () => {
+            const currentRole = roles[roleIndex];
+            charIndex += isDeleting ? -1 : 1;
+            typewriterElement.textContent = currentRole.slice(0, charIndex);
 
-        setTimeout(type, typeSpeed);
+            let delay = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentRole.length) {
+                isDeleting = true;
+                delay = 2000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                delay = 500;
+            }
+
+            setTimeout(type, delay);
+        };
+
+        setTimeout(type, 2000);
     }
 
-    type();
-
-    // Mobile menu toggle
+    // Mobile menu
+    // While it is open, the page behind it is inert: Tab stays in the menu and screen readers ignore the rest
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const navOverlay = document.getElementById('nav-overlay');
-    const navOverlayClose = document.getElementById('nav-overlay-close');
-    const overlayLinks = navOverlay.querySelectorAll('a');
+    const pageBehindMenu = [document.querySelector('main'), document.querySelector('footer')];
+    const desktopNav = window.matchMedia('(min-width: 900px)');
 
-    const closeMobileMenu = () => {
-        navOverlay.classList.remove('active');
-        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
-        lucide.createIcons();
+    const isMenuOpen = () => navOverlay.classList.contains('active');
+
+    const setMenuOpen = (open) => {
+        navOverlay.classList.toggle('active', open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        pageBehindMenu.forEach(el => {
+            if (el) el.inert = open;
+        });
     };
 
-    mobileMenuBtn.addEventListener('click', () => {
-        navOverlay.classList.toggle('active');
-        if (navOverlay.classList.contains('active')) {
-            mobileMenuBtn.innerHTML = '<i data-lucide="x"></i>';
-        } else {
-            mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
-        }
-        lucide.createIcons();
-    });
+    mobileMenuBtn.addEventListener('click', () => setMenuOpen(!isMenuOpen()));
 
-    if (navOverlayClose) {
-        navOverlayClose.addEventListener('click', closeMobileMenu);
-    }
-
-    overlayLinks.forEach(link => {
-        link.addEventListener('click', closeMobileMenu);
-    });
-
-    // Smooth scroll for nav links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                const offset = navbar.offsetHeight; // Varies with screen size
-                const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
-                
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
+    // Links in the menu, and the logo (visible above the menu), close it
+    document.querySelectorAll('#nav-overlay a, #navbar .logo').forEach(link => {
+        link.addEventListener('click', () => {
+            if (isMenuOpen()) setMenuOpen(false);
         });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isMenuOpen()) {
+            setMenuOpen(false);
+            mobileMenuBtn.focus();
+        }
+    });
+
+    // Close it if the window grows to desktop width while open (the menu button disappears there)
+    desktopNav.addEventListener('change', (e) => {
+        if (e.matches && isMenuOpen()) setMenuOpen(false);
     });
 
     // Form submission handled by Formspree SDK in index.html

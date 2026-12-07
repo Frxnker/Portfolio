@@ -9,38 +9,44 @@ Este es el repositorio oficial de mi portfolio profesional. Soy **Francisco Lóp
 
 ## 🚀 Características Principales
 
-- **🌓 Soporte Nativo para Modo Oscuro/Claro**: La web detecta automáticamente la configuración de tu sistema (Windows, macOS, iOS, Android) y adapta su paleta de colores (`prefers-color-scheme`) para una lectura óptima.
-- **✉️ Formulario de Contacto Profesional**: Integración con **FormSubmit** mediante **AJAX (Fetch API)**. Los mensajes se envían en segundo plano sin recargar la página, con estados de carga y confirmación visual.
-- **🔗 Sección de Enlaces Personales**: Un apartado dedicado con tarjetas interactivas para acceder rápidamente a mis perfiles profesionales (GitHub, LinkedIn).
-- **📱 100% Responsivo**: Diseño fluido que se adapta perfectamente a dispositivos móviles, tablets y monitores de alta resolución.
+- **🌓 Modo Oscuro/Claro**: La web usa por defecto el tema de tu sistema (`prefers-color-scheme`) y recuerda tu elección si lo cambias con el botón. El tema se aplica antes de pintar la página, sin destellos.
+- **✉️ Formulario de Contacto**: Integración con **Formspree** mediante su librería AJAX (`@formspree/ajax`). Los mensajes se envían en segundo plano sin recargar la página, con estado de carga y confirmación visual.
+- **📇 Contacto unificado**: Email, teléfono, GitHub y LinkedIn reunidos en la sección de contacto.
+- **📱 100% Responsivo**: Diseño fluido que se adapta a móviles (desde 360px), tablets y monitores de alta resolución.
+- **♿ Accesible**: Foco visible con teclado, enlace para saltar al contenido, textos alternativos para lectores de pantalla, contraste AA en ambos temas y respeto a `prefers-reduced-motion` (sin animaciones si el sistema lo pide).
 - **⚡ Animaciones y Micro-interacciones**:
   - Efecto de máquina de escribir dinámico.
   - Aparición suave de elementos al hacer scroll (*Reveal on Scroll*).
-  - Efectos de *glassmorphism* y gradientes dinámicos.
-  - Iconos SVG nativos para máxima compatibilidad y nitidez.
+  - Efectos de *glassmorphism* y gradientes.
+- **🪶 Ligero**: Sin librerías de iconos externas (sprite SVG inline) y solo los pesos de fuente que se usan.
 
 ## 🛠️ Tecnologías Utilizadas
 
 - **Frontend**: HTML5 Semántico, CSS3 Puro (Variables, Grid, Flexbox), JavaScript Vanilla (ES6+).
-- **Servicios**: [FormSubmit](https://formsubmit.co/) (Gestión de correos via AJAX).
-- **Iconografía**: [Lucide Icons](https://lucide.dev/) e Iconos SVG personalizados.
+- **Servicios**: [Formspree](https://formspree.io/) (Gestión del formulario de contacto via AJAX).
+- **Iconografía**: [Lucide Icons](https://lucide.dev/) (v1.88.0), incluidos como sprite SVG en el HTML.
 - **Tipografía**: Google Fonts (Inter & Outfit).
 
 ## 📁 Estructura del Proyecto
 
 ```text
 📦 Portfolio
+ ┣ 📂 assets
+ ┃ ┣ 🖼️ favicon-32.png        # Favicon de la pestaña.
+ ┃ ┣ 🖼️ apple-touch-icon.png  # Icono al añadir la web a la pantalla de inicio.
+ ┃ ┣ 🖼️ favicon.png           # Imagen original del logo (1024×1024).
+ ┃ ┗ 📂 projects              # (Pendiente) capturas de los proyectos: <nombre>.webp, 1200×800.
  ┣ 📂 css
- ┃ ┗ 📜 style.css  # Sistema de diseño, temas (Light/Dark) y animaciones.
+ ┃ ┗ 📜 style.css  # Sistema de diseño (variables), temas Light/Dark, componentes y responsive.
  ┣ 📂 js
- ┃ ┗ 📜 script.js  # Lógica de envío de formularios, menús y scroll.
- ┣ 📜 index.html   # Estructura principal y secciones.
+ ┃ ┗ 📜 script.js  # Tema, menú móvil, aparición al hacer scroll y máquina de escribir.
+ ┣ 📜 index.html   # Estructura principal, secciones e iconos.
  ┗ 📜 README.md    # Documentación.
 ```
 
 ## 💻 Instalación y Uso Local
 
-El proyecto es estático y no requiere dependencias. 
+El proyecto es estático y no requiere dependencias.
 
 1. **Clona el repositorio**:
    ```bash
