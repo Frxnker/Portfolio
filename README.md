@@ -18,6 +18,7 @@ Este es el repositorio oficial de mi portfolio profesional. Soy **Francisco Lóp
   - Efecto de máquina de escribir dinámico.
   - Aparición suave de elementos al hacer scroll (*Reveal on Scroll*).
   - Efectos de *glassmorphism* y gradientes.
+- **🗂️ Proyectos con capturas reales**: seis proyectos destacados con su captura en WebP, y un bloque «Más proyectos» con tarjetas compactas.
 - **🪶 Ligero**: Sin librerías de iconos externas (sprite SVG inline) y solo los pesos de fuente que se usan.
 
 ## 🛠️ Tecnologías Utilizadas
@@ -35,7 +36,7 @@ Este es el repositorio oficial de mi portfolio profesional. Soy **Francisco Lóp
  ┃ ┣ 🖼️ favicon-32.png        # Favicon de la pestaña.
  ┃ ┣ 🖼️ apple-touch-icon.png  # Icono al añadir la web a la pantalla de inicio.
  ┃ ┣ 🖼️ favicon.png           # Imagen original del logo (1024×1024).
- ┃ ┗ 📂 projects              # (Pendiente) capturas de los proyectos: <nombre>.webp, 1200×800.
+ ┃ ┗ 📂 projects              # Capturas de los proyectos destacados: <nombre>.webp, 1200×800, menos de 150 KB.
  ┣ 📂 css
  ┃ ┗ 📜 style.css  # Sistema de diseño (variables), temas Light/Dark, componentes y responsive.
  ┣ 📂 js

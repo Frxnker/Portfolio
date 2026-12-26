@@ -11,8 +11,7 @@
     <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
 
-    <!-- TODO: confirmar que esta es la URL pública del portfolio (deducida del repositorio Frxnker/Portfolio).
-         Se usa aquí y en og:url. -->
+    <!-- URL pública del portfolio. Se usa aquí y en og:url. -->
     <link rel="canonical" href="https://frxnker.github.io/Portfolio/">
 
     <!-- Open Graph (vista previa al compartir el enlace) -->
@@ -277,14 +276,35 @@
                 </div>
                 <div class="projects-grid">
                     <!-- Project 1 -->
+                    <article class="project-card project-card-featured" data-reveal>
+                        <div class="project-img">
+                            <img src="assets/projects/ultimo-faro.webp"
+                                alt="Captura de El último faro: de noche, el faro de la isla ilumina el mar mientras un barco pesquero navega cerca de las rocas."
+                                width="1200" height="800" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project-content">
+                            <h3>El último faro</h3>
+                            <p>Juego 3D en primera persona para Windows. Eres un farero y guías barcos entre las rocas moviendo la luz a mano. Desarrollado con ayuda de IA; demo publicada en itch.io.</p>
+                            <ul class="project-tags" aria-label="Tecnologías">
+                                <li>Unity</li>
+                                <li>C#</li>
+                                <li>HDRP</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://frxnker.itch.io/ultimo-faro" class="project-link project-link-primary"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                                    Jugar demo<span class="sr-only"> de El último faro en itch.io (se abre en una pestaña nueva)</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Project 2 -->
                     <article class="project-card" data-reveal>
                         <div class="project-img">
-                            <!-- TODO: sustituir la foto genérica de Unsplash por una captura real:
-                                 src="assets/projects/siliconhub.webp" (1200×800 px, proporción 3:2)
-                                 y alt="Captura de SiliconHUB: comparador de componentes de PC".
-                                 Mientras sea una foto genérica, alt vacío: no aporta información. -->
-                            <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&q=80&w=800&h=533"
-                                alt="" width="800" height="533" loading="lazy" decoding="async">
+                            <img src="assets/projects/siliconhub.webp"
+                                alt="Captura de SiliconHUB: explorador 3D con una tarjeta gráfica de tres ventiladores y la lista de sus piezas."
+                                width="1200" height="800" loading="lazy" decoding="async">
                         </div>
                         <div class="project-content">
                             <h3>SiliconHUB</h3>
@@ -308,46 +328,71 @@
                             </div>
                         </div>
                     </article>
-                    <!-- Project 2 -->
+                    <!-- Project 3 -->
                     <article class="project-card" data-reveal>
                         <div class="project-img">
-                            <!-- TODO: sustituir la foto genérica de Unsplash por una captura real:
-                                 src="assets/projects/pronostico-meteorologico.webp" (1200×800 px, proporción 3:2)
-                                 y alt="Captura de la app de pronóstico meteorológico". -->
-                            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&q=80&w=800&h=533"
-                                alt="" width="800" height="533" loading="lazy" decoding="async">
+                            <img src="assets/projects/studytrack.webp"
+                                alt="Captura de StudyTrack: pantalla de inicio con las tareas pendientes, las clases del día, el próximo examen y el resumen semanal."
+                                width="1200" height="800" loading="lazy" decoding="async">
                         </div>
                         <div class="project-content">
-                            <h3>Pronóstico Meteorológico</h3>
-                            <p>Aplicación web que muestra el tiempo en tiempo real utilizando APIs externas.</p>
+                            <h3>StudyTrack</h3>
+                            <p>Gestor académico con asignaturas, tareas, exámenes, notas, horario y estadísticas. Tiene versión con servidor y versión estática instalable.</p>
                             <ul class="project-tags" aria-label="Tecnologías">
+                                <li>PHP</li>
+                                <li>MySQL</li>
                                 <li>JavaScript</li>
-                                <li>API</li>
-                                <li>Web App</li>
+                                <li>PWA</li>
                             </ul>
                             <div class="project-links">
-                                <a href="https://frxnker.github.io/api-integracion-meteorologica-realtime/"
-                                    class="project-link project-link-primary" target="_blank" rel="noopener noreferrer">
+                                <a href="https://frxnker.github.io/StudyTrack/" class="project-link project-link-primary"
+                                    target="_blank" rel="noopener noreferrer">
                                     <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
-                                    Demo<span class="sr-only"> del pronóstico meteorológico (se abre en una pestaña nueva)</span>
+                                    Demo<span class="sr-only"> de StudyTrack (se abre en una pestaña nueva)</span>
                                 </a>
-                                <!-- TODO: verificar la URL del repositorio (deducida de la URL de GitHub Pages) -->
-                                <a href="https://github.com/Frxnker/api-integracion-meteorologica-realtime"
-                                    class="project-link" target="_blank" rel="noopener noreferrer">
+                                <a href="https://github.com/Frxnker/StudyTrack" class="project-link"
+                                    target="_blank" rel="noopener noreferrer">
                                     <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
-                                    Código<span class="sr-only"> del pronóstico meteorológico en GitHub (se abre en una pestaña nueva)</span>
+                                    Código<span class="sr-only"> de StudyTrack en GitHub (se abre en una pestaña nueva)</span>
                                 </a>
                             </div>
                         </div>
                     </article>
-                    <!-- Project 3 -->
+                    <!-- Project 4 -->
                     <article class="project-card" data-reveal>
                         <div class="project-img">
-                            <!-- TODO: sustituir la foto genérica de Unsplash por una captura real:
-                                 src="assets/projects/bonsai.webp" (1200×800 px, proporción 3:2)
-                                 y alt="Captura de Bonsái: tracker de hábitos". -->
-                            <img src="https://images.unsplash.com/photo-1526397751294-331021109fbd?auto=format&fit=crop&q=80&w=800&h=533"
-                                alt="" width="800" height="533" loading="lazy" decoding="async">
+                            <img src="assets/projects/aura-invest.webp"
+                                alt="Captura de Aura Invest: gráfico de velas de Apple con medias móviles, volumen y RSI, junto al panel de análisis del modelo."
+                                width="1200" height="800" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project-content">
+                            <h3>Aura Invest</h3>
+                            <p>Análisis bursátil educativo con datos de mercado, gráficos de velas, indicadores técnicos, alertas y cartera.</p>
+                            <ul class="project-tags" aria-label="Tecnologías">
+                                <li>JavaScript</li>
+                                <li>API</li>
+                                <li>Gráficos</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://frxnker.github.io/Aura-Invest/" class="project-link project-link-primary"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                                    Demo<span class="sr-only"> de Aura Invest (se abre en una pestaña nueva)</span>
+                                </a>
+                                <a href="https://github.com/Frxnker/Aura-Invest" class="project-link"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                                    Código<span class="sr-only"> de Aura Invest en GitHub (se abre en una pestaña nueva)</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Project 5 -->
+                    <article class="project-card" data-reveal>
+                        <div class="project-img">
+                            <img src="assets/projects/bonsai.webp"
+                                alt="Captura de Bonsái: pantalla de progreso con un bonsái ilustrado, el nivel alcanzado, la mejor racha y los días perfectos."
+                                width="1200" height="800" loading="lazy" decoding="async">
                         </div>
                         <div class="project-content">
                             <h3>Bonsái</h3>
@@ -358,9 +403,12 @@
                                 <li>Offline</li>
                             </ul>
                             <div class="project-links">
-                                <!-- TODO: si Bonsái tiene demo publicada, añadir aquí un enlace "Demo"
-                                     igual que en los otros proyectos (con la clase project-link-primary) -->
-                                <a href="https://github.com/Frxnker/Racha" class="project-link"
+                                <a href="https://frxnker.github.io/Bonsai/" class="project-link project-link-primary"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                                    Demo<span class="sr-only"> de Bonsái (se abre en una pestaña nueva)</span>
+                                </a>
+                                <a href="https://github.com/Frxnker/Bonsai" class="project-link"
                                     target="_blank" rel="noopener noreferrer">
                                     <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
                                     Código<span class="sr-only"> de Bonsái en GitHub (se abre en una pestaña nueva)</span>
@@ -368,6 +416,129 @@
                             </div>
                         </div>
                     </article>
+                    <!-- Project 6 -->
+                    <article class="project-card" data-reveal>
+                        <div class="project-img">
+                            <img src="assets/projects/dark-paradox.webp"
+                                alt="Captura de la web de Dark Paradox Studios: portada a oscuras en la que una linterna ilumina un símbolo en la pared, sobre el nombre del estudio."
+                                width="1200" height="800" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project-content">
+                            <h3>Dark Paradox Studios</h3>
+                            <p>Web oficial de una productora independiente de cortos de terror, en español e inglés.</p>
+                            <ul class="project-tags" aria-label="Tecnologías">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://frxnker.github.io/DarkParadox/" class="project-link project-link-primary"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                                    Demo<span class="sr-only"> de Dark Paradox Studios (se abre en una pestaña nueva)</span>
+                                </a>
+                                <a href="https://github.com/Frxnker/DarkParadox" class="project-link"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                                    Código<span class="sr-only"> de Dark Paradox Studios en GitHub (se abre en una pestaña nueva)</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- More projects (sin imagen) -->
+                <div class="more-projects">
+                    <h3 class="more-projects-title" data-reveal>Más proyectos</h3>
+                    <div class="more-projects-grid">
+                        <article class="project-card project-card-compact" data-reveal>
+                            <div class="project-content">
+                                <h4>MyBudget</h4>
+                                <p>Finanzas personales en el navegador, sin servidor ni cuentas.</p>
+                                <ul class="project-tags" aria-label="Tecnologías">
+                                    <li>JavaScript</li>
+                                </ul>
+                                <div class="project-links">
+                                    <a href="https://frxnker.github.io/MyBudget/" class="project-link project-link-primary"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                                        Demo<span class="sr-only"> de MyBudget (se abre en una pestaña nueva)</span>
+                                    </a>
+                                    <a href="https://github.com/Frxnker/MyBudget" class="project-link"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                                        Código<span class="sr-only"> de MyBudget en GitHub (se abre en una pestaña nueva)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="project-card project-card-compact" data-reveal>
+                            <div class="project-content">
+                                <h4>Intelligent Web Scraper</h4>
+                                <p>Extrae productos y precios de páginas web, guarda el historial y los compara.</p>
+                                <ul class="project-tags" aria-label="Tecnologías">
+                                    <li>Python</li>
+                                    <li>Selenium</li>
+                                    <li>SQLite</li>
+                                </ul>
+                                <div class="project-links">
+                                    <a href="https://github.com/Frxnker/intelligent-web-scraper" class="project-link"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                                        Código<span class="sr-only"> de Intelligent Web Scraper en GitHub (se abre en una pestaña nueva)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="project-card project-card-compact" data-reveal>
+                            <div class="project-content">
+                                <h4>API de academias y cursos</h4>
+                                <p>API REST con autenticación.</p>
+                                <ul class="project-tags" aria-label="Tecnologías">
+                                    <li>Laravel</li>
+                                    <li>Sanctum</li>
+                                    <li>Docker</li>
+                                </ul>
+                                <div class="project-links">
+                                    <a href="https://github.com/Frxnker/academias-api" class="project-link"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                                        Código<span class="sr-only"> de la API de academias y cursos en GitHub (se abre en una pestaña nueva)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="project-card project-card-compact" data-reveal>
+                            <div class="project-content">
+                                <h4>Pronóstico Meteorológico</h4>
+                                <p>Aplicación web que muestra el tiempo en tiempo real utilizando APIs externas.</p>
+                                <ul class="project-tags" aria-label="Tecnologías">
+                                    <li>JavaScript</li>
+                                    <li>API</li>
+                                    <li>Web App</li>
+                                </ul>
+                                <div class="project-links">
+                                    <a href="https://frxnker.github.io/api-integracion-meteorologica-realtime/" class="project-link project-link-primary"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                                        Demo<span class="sr-only"> del pronóstico meteorológico (se abre en una pestaña nueva)</span>
+                                    </a>
+                                    <a href="https://github.com/Frxnker/api-integracion-meteorologica-realtime" class="project-link"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                                        Código<span class="sr-only"> del pronóstico meteorológico en GitHub (se abre en una pestaña nueva)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <p class="more-projects-all" data-reveal>
+                        <a href="https://github.com/Frxnker" class="btn btn-secondary" target="_blank"
+                            rel="noopener noreferrer">
+                            <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+                            <span>Ver todo en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
+                        </a>
+                    </p>
                 </div>
             </div>
         </section>
@@ -382,21 +553,21 @@
                 <ol class="timeline">
                     <!-- Item 1 -->
                     <li class="timeline-item" data-reveal>
-                        <p class="timeline-date"><time datetime="2026">2026</time></p>
-                        <div class="timeline-content">
-                            <h3>Repartidor</h3>
-                            <p class="timeline-org">Amazon</p>
-                            <p>Reparto de paquetes en rutas diarias, con organización del tiempo y atención al
-                                cliente.</p>
-                        </div>
-                    </li>
-                    <!-- Item 2 -->
-                    <li class="timeline-item" data-reveal>
                         <p class="timeline-date"><time datetime="2024">2024</time> – Presente</p>
                         <div class="timeline-content">
                             <h3>Grado Superior DAW</h3>
                             <p class="timeline-org">IES Celia Viñas</p>
                             <p>Desarrollo de Aplicaciones Web. Enfocado en tecnologías modernas y buenas prácticas.</p>
+                        </div>
+                    </li>
+                    <!-- Item 2 -->
+                    <li class="timeline-item" data-reveal>
+                        <p class="timeline-date"><time datetime="2026-05">Mayo</time> – <time datetime="2026-08">Agosto 2026</time></p>
+                        <div class="timeline-content">
+                            <h3>Repartidor</h3>
+                            <p class="timeline-org">Amazon</p>
+                            <p>Reparto de paquetes en rutas diarias, con organización del tiempo y atención al
+                                cliente.</p>
                         </div>
                     </li>
                     <!-- Item 3 -->
