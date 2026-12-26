@@ -36,6 +36,7 @@ Este es el repositorio oficial de mi portfolio profesional. Soy **Francisco Lóp
  ┃ ┣ 🖼️ favicon-32.png        # Favicon de la pestaña.
  ┃ ┣ 🖼️ apple-touch-icon.png  # Icono al añadir la web a la pantalla de inicio.
  ┃ ┣ 🖼️ favicon.png           # Imagen original del logo (1024×1024).
+ ┃ ┣ 🖼️ foto-perfil.webp      # Foto de la portada (640×640).
  ┃ ┗ 📂 projects              # Capturas de los proyectos destacados: <nombre>.webp, 1200×800, menos de 150 KB.
  ┣ 📂 css
  ┃ ┗ 📜 style.css  # Sistema de diseño (variables), temas Light/Dark, componentes y responsive.
